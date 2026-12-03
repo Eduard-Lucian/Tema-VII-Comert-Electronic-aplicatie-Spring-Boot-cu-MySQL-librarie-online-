@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librăria Online — Tema 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Antet ===== -->
+<header class="antet">
+    <div class="container antet-interior">
+        <div>
+            <h1 class="logo">Librăria<span>.</span></h1>
+            <p class="slogan">Aplicație de test · Spring Boot + MySQL</p>
+        </div>
+        <button id="btn-adauga" class="buton principal">+ Adaugă carte</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ===== Căutare ===== -->
+    <section class="bara-cautare">
+        <form id="form-cautare" class="cautare">
+            <select id="criteriu" aria-label="Caută după">
+                <option value="titlu">Titlu</option>
+                <option value="autor">Autor</option>
+                <option value="gen">Gen</option>
+            </select>
+            <input id="text-cautare" type="search" placeholder="Caută o carte...">
+            <button type="submit" class="buton principal">Caută</button>
+            <button type="button" id="btn-toate" class="buton secundar">Toate cărțile</button>
+        </form>
+        <p class="statistici">
+            <span id="nr-titluri">0 titluri</span> ·
+            <span id="nr-exemplare">0 exemplare în stoc</span>
+        </p>
+    </section>
+
+    <!-- ===== Lista de cărți (se completează din JavaScript) ===== -->
+    <section id="lista-carti" class="grila"></section>
+
+</main>
+
+<!-- ===== Fereastra (dialog) pentru adăugare / editare ===== -->
+<dialog id="dialog-carte">
+    <!-- novalidate: lăsăm validarea pe seama serverului (Spring Boot, @Valid),
+         iar mesajele de eroare primite de la API le afișăm sub fiecare câmp -->
+    <form id="form-carte" novalidate>
+        <h2 id="titlu-dialog">Adaugă o carte</h2>
+
+        <div class="campuri">
+            <label class="lat">Titlu *
+                <input type="text" id="titlu">
+                <small class="eroare" data-camp="titlu"></small>
+            </label>
+
+            <label class="lat">Autor *
+                <input type="text" id="autor">
+                <small class="eroare" data-camp="autor"></small>
+            </label>
+
+            <label>Gen
+                <input type="text" id="gen" placeholder="Roman, Poezie...">
+                <small class="eroare" data-camp="gen"></small>
+            </label>
+
+            <label>An apariție
+                <input type="number" id="anAparitie">
+                <small class="eroare" data-camp="anAparitie"></small>
+            </label>
+
+            <label>Preț (lei) *
+                <input type="number" id="pret" step="0.01">
+                <small class="eroare" data-camp="pret"></small>
+            </label>
+
+            <label>Stoc *
+                <input type="number" id="stoc">
+                <small class="eroare" data-camp="stoc"></small>
+            </label>
+
+            <label class="lat">ISBN
+                <input type="text" id="isbn">
+                <small class="eroare" data-camp="isbn"></small>
+            </label>
+
+            <label class="lat">Link imagine copertă
+                <input type="url" id="imagineUrl" placeholder="https://...">
+                <small class="eroare" data-camp="imagineUrl"></small>
+            </label>
+
+            <label class="lat">Descriere
+                <textarea id="descriere" rows="3"></textarea>
+                <small class="eroare" data-camp="descriere"></small>
+            </label>
+        </div>
+
+        <div class="butoane-dialog">
+            <button type="button" id="btn-anuleaza" class="buton secundar">Anulează</button>
+            <button type="submit" class="buton principal">Salvează</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- ===== Notificare (mesaj scurt care apare jos) ===== -->
+<div id="notificare" class="notificare"></div>
+
+<footer class="subsol">
+    Tema VII · Comerț Electronic · Spring Boot, Spring Data JPA, MySQL
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
